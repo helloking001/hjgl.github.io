@@ -1,861 +1,232 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
 <head>
-<meta content="default-src 'none'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline'; img-src * data: blob:; font-src * data:; media-src * data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>海津节能锅炉厂 - 专业节能环保锅炉制造商</title>
-<!-- Tailwind CSS -->
-<script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/3.4.17.js"></script>
-<!-- Font Awesome -->
-<script src="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/js/all.min.js"></script>
-<link href="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/css/fontawesome.min.css" rel="stylesheet"/>
-<!-- ECharts -->
-<script src="https://image.uc.cn/s/uae/g/3n/mos-production/cdn-staticfile-net/echarts/5.4.3/echarts.min.js"></script>
-<style>
-        /* Custom Styles & Animations */
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海津锅炉 | 10吨生物质锅炉及全系列产品展示</title>
+    <style>
+        /* --- 全局样式 --- */
         :root {
-            --primary-color: #0ea5e9; /* Sky 500 */
-            --secondary-color: #10b981; /* Emerald 500 */
-            --dark-bg: #0f172a; /* Slate 900 */
+            --primary-color: #0056b3; /* 工业蓝 */
+            --accent-color: #ff8c00;  /* 警示橙 */
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --white: #ffffff;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; line-height: 1.6; color: var(--text-color); background: var(--bg-color); }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 32px; color: var(--primary-color); margin-bottom: 10px; }
+        .section-title p { color: #666; font-size: 16px; }
 
-        body {
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-            background-color: #f8fafc;
-            color: #334155;
-        }
+        /* --- 导航栏 --- */
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-size: 24px; font-weight: bold; color: var(--primary-color); }
+        .logo span { color: var(--accent-color); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent-color); }
 
-        /* Hero Section Gradient Overlay */
-        .hero-overlay {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 100%);
-        }
+        /* --- 首屏 Hero --- */
+        .hero { background: linear-gradient(rgba(0, 30, 60, 0.8), rgba(0, 30, 60, 0.8)), url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; color: var(--white); text-align: center; padding: 120px 0; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; }
+        .hero p { font-size: 20px; margin-bottom: 30px; opacity: 0.9; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--accent-color); color: var(--white); border-radius: 4px; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: #e67e00; transform: translateY(-2px); }
 
-        /* Card Hover Effects */
-        .product-card {
-            transition: all 0.3s ease;
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
+        /* --- 核心产品 10吨 --- */
+        .product-focus { background: var(--white); }
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .product-img { border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .product-img img { width: 100%; height: auto; display: block; transition: 0.5s; }
+        .product-img:hover img { transform: scale(1.05); }
+        .product-info h3 { font-size: 28px; color: var(--primary-color); margin-bottom: 15px; }
+        .specs { list-style: none; margin: 20px 0; }
+        .specs li { padding: 10px 0; border-bottom: 1px dashed #ddd; display: flex; justify-content: space-between; }
+        .specs li span:first-child { color: #666; }
+        .specs li span:last-child { font-weight: bold; color: var(--primary-color); }
 
-        /* Modal Transitions */
-        .modal {
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease-in-out;
-        }
-        .modal.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .modal-content {
-            transform: scale(0.95);
-            transition: all 0.3s ease-in-out;
-        }
-        .modal.active .modal-content {
-            transform: scale(1);
-        }
+        /* --- 全系列产品 --- */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-img { height: 200px; background: #eee; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .card-body h4 { margin-bottom: 10px; color: var(--primary-color); }
+        .card-body p { font-size: 14px; color: #666; margin-bottom: 15px; }
+        .tag { display: inline-block; background: #eef6ff; color: var(--primary-color); padding: 4px 10px; border-radius: 4px; font-size: 12px; }
 
-        /* Timeline Styles */
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -6px;
-            top: 0;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: var(--primary-color);
-            border: 2px solid white;
-            box-shadow: 0 0 0 2px var(--primary-color);
-        }
+        /* --- 客户案例 (新增) --- */
+        .cases { background: var(--white); }
+        .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .case-card { border: 1px solid #eee; padding: 30px; border-radius: 8px; position: relative; }
+        .case-card::before { content: '"'; position: absolute; top: 10px; left: 20px; font-size: 60px; color: #f0f0f0; font-family: serif; }
+        .case-meta { display: flex; justify-content: space-between; margin-bottom: 15px; }
+        .case-meta span { font-size: 12px; color: var(--accent-color); font-weight: bold; background: #fff8f0; padding: 4px 8px; border-radius: 4px; }
+        .case-card h4 { margin-bottom: 10px; font-size: 18px; }
+        .case-card p { font-size: 14px; color: #666; line-height: 1.8; }
 
-        /* Toast Notification */
-        #toast {
-            visibility: hidden;
-            min-width: 250px;
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            border-radius: 4px;
-            padding: 16px;
-            position: fixed;
-            z-index: 100;
-            left: 50%;
-            bottom: 30px;
-            transform: translateX(-50%);
-            opacity: 0;
-            transition: opacity 0.5s, bottom 0.5s;
-        }
-        #toast.show {
-            visibility: visible;
-            opacity: 1;
-            bottom: 50px;
-        }
+        /* --- 底部 --- */
+        footer { background: #1a1a1a; color: #aaa; padding: 40px 0; text-align: center; font-size: 14px; }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+        /* --- 响应式 --- */
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+            .nav-links { display: none; } /* 简化处理，实际可加汉堡菜单 */
         }
     </style>
 </head>
-<body class="flex flex-col min-h-screen">
-<!-- Navigation -->
-<nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-md transition-all duration-300" id="navbar">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-20">
-<!-- Logo -->
-<div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
-<i class="fa-solid fa-fire-burner text-3xl text-sky-600 mr-2"></i>
-<div>
-<h1 class="font-bold text-xl text-slate-800 tracking-wide">海津节能锅炉</h1>
-<p class="text-xs text-slate-500">HAIJIN BOILER FACTORY</p>
-</div>
-</div>
-<!-- Desktop Menu -->
-<div class="hidden md:flex space-x-8">
-<a class="text-slate-700 hover:text-sky-600 font-medium transition" href="#home">首页</a>
-<a class="text-slate-700 hover:text-sky-600 font-medium transition" href="#products">产品中心</a>
-<a class="text-slate-700 hover:text-sky-600 font-medium transition" href="#about">关于我们</a>
-<a class="text-slate-700 hover:text-sky-600 font-medium transition" href="#tech">技术优势</a>
-<a class="text-slate-700 hover:text-sky-600 font-medium transition" href="#contact">联系我们</a>
-</div>
-<!-- Mobile Menu Button -->
-<div class="md:hidden flex items-center">
-<button class="text-slate-700 hover:text-sky-600 focus:outline-none" id="mobile-menu-btn">
-<i class="fa-solid fa-bars text-2xl"></i>
-</button>
-</div>
-</div>
-</div>
-<!-- Mobile Menu Panel -->
-<div class="hidden md:hidden bg-white border-t border-gray-100" id="mobile-menu">
-<div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-<a class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50" href="#home">首页</a>
-<a class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50" href="#products">产品中心</a>
-<a class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50" href="#about">关于我们</a>
-<a class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50" href="#tech">技术优势</a>
-<a class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-600 hover:bg-sky-50" href="#contact">联系我们</a>
-</div>
-</div>
-</nav>
-<!-- Hero Section -->
-<section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden" id="home">
-<!-- Background Image: Factory Exterior -->
-<div class="absolute inset-0 z-0">
-<img alt="海津锅炉厂外景" class="w-full h-full object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/fa3ae47c0e4db498027783b56cf77944"/>
-<div class="absolute inset-0 hero-overlay"></div>
-</div>
-<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-<h2 class="text-sm md:text-base font-semibold tracking-wider uppercase text-sky-400 mb-4">成立于1987年 · C级锅炉制造资质</h2>
-<h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-                节能环保锅炉<br/>
-<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">智造绿色未来</span>
-</h1>
-<p class="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-                专注研发燃气、生物质、燃油及全自动节能锅炉。符合国家GB 24500-2020能效标准，为您节省15%-30%的燃料成本。
-            </p>
-<div class="flex flex-col sm:flex-row justify-center gap-4">
-<a class="px-8 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-full transition shadow-lg hover:shadow-sky-500/30" href="#products">
-                    探索产品
-                </a>
-<a class="px-8 py-3 bg-transparent border-2 border-white hover:bg-white hover:text-slate-900 text-white font-bold rounded-full transition" href="#contact">
-                    联系我们
-                </a>
-</div>
-</div>
-<!-- Scroll Down Indicator -->
-<div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
-<i class="fa-solid fa-chevron-down text-2xl"></i>
-</div>
-</section>
-<!-- Core Advantages Section -->
-<section class="py-20 bg-white">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center mb-16">
-<h2 class="text-3xl font-bold text-slate-800 mb-4">核心优势</h2>
-<div class="w-16 h-1 bg-sky-600 mx-auto"></div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Advantage 1 -->
-<div class="p-8 rounded-2xl bg-slate-50 hover:bg-sky-50 transition duration-300 border border-slate-100">
-<div class="w-14 h-14 bg-sky-100 rounded-full flex items-center justify-center mb-6 text-sky-600">
-<i class="fa-solid fa-leaf text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">节能高效</h3>
-<p class="text-slate-600 leading-relaxed">
-                        采用先进拱型管板与螺纹烟管技术，配合高效省煤器，热效率远超国家标准。燃气锅炉热效率可达94%以上。
-                    </p>
-</div>
-<!-- Advantage 2 -->
-<div class="p-8 rounded-2xl bg-slate-50 hover:bg-emerald-50 transition duration-300 border border-slate-100">
-<div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mb-6 text-emerald-600">
-<i class="fa-solid fa-microchip text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">自动化控制</h3>
-<p class="text-slate-600 leading-relaxed">
-                        微电脑全自动控制燃料补给、运行压力及补水系统。具备双重保险机制，操作简便，无需专人值守。
-                    </p>
-</div>
-<!-- Advantage 3 -->
-<div class="p-8 rounded-2xl bg-slate-50 hover:bg-orange-50 transition duration-300 border border-slate-100">
-<div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center mb-6 text-orange-600">
-<i class="fa-solid fa-shield-halved text-2xl"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-800 mb-3">安全环保</h3>
-<p class="text-slate-600 leading-relaxed">
-                        符合TSG 11-2020安全规程。配备多重除尘脱硫设备，排放符合国家标准，水容量小于30L产品免监检。
-                    </p>
-</div>
-</div>
-</div>
-</section>
-<!-- Products Center Section -->
-<section class="py-20 bg-slate-50" id="products">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center mb-16">
-<h2 class="text-3xl font-bold text-slate-800 mb-4">产品中心</h2>
-<p class="text-slate-600 max-w-2xl mx-auto">多样化产品线，满足食品加工、养殖增温、酒店热水、工业蒸汽等不同需求</p>
-<div class="w-16 h-1 bg-sky-600 mx-auto mt-4"></div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Product 1: Gas Boiler -->
-<div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer group" onclick="openModal('modal-gas')">
-<div class="h-64 overflow-hidden relative">
-<img alt="燃气锅炉" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/29d35f987a7d017ad2278dec6a139c1f"/>
-<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition"></div>
-<div class="absolute bottom-4 left-4 bg-sky-600 text-white px-3 py-1 text-sm rounded-full">热销</div>
-</div>
-<div class="p-6">
-<h3 class="text-xl font-bold text-slate-800 mb-2">燃气锅炉系列</h3>
-<p class="text-slate-500 text-sm mb-4 line-clamp-2">适用于食品消毒、蒸煮、取暖。全自动控制，清洁环保，热效率高达94%。</p>
-<span class="text-sky-600 font-medium text-sm flex items-center group-hover:underline">
-                            查看详情 <i class="fa-solid fa-arrow-right ml-2"></i>
-</span>
-</div>
-</div>
-<!-- Product 2: Biomass Boiler -->
-<div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer group" onclick="openModal('modal-biomass')">
-<div class="h-64 overflow-hidden relative">
-<img alt="生物质锅炉" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/699f74b25efe1e16f885b31c28eba637"/>
-</div>
-<div class="p-6">
-<h3 class="text-xl font-bold text-slate-800 mb-2">生物质锅炉</h3>
-<p class="text-slate-500 text-sm mb-4 line-clamp-2">燃烧生物质颗粒，成本低廉。配套二次风系统，燃烧充分，配备高效除尘器。</p>
-<span class="text-sky-600 font-medium text-sm flex items-center group-hover:underline">
-                            查看详情 <i class="fa-solid fa-arrow-right ml-2"></i>
-</span>
-</div>
-</div>
-<!-- Product 3: Coal Boiler -->
-<div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer group" onclick="openModal('modal-coal')">
-<div class="h-64 overflow-hidden relative">
-<img alt="燃煤锅炉" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/5e3bd9886b07aec218c0f26bc2e95e2d"/>
-</div>
-<div class="p-6">
-<h3 class="text-xl font-bold text-slate-800 mb-2">燃煤锅炉</h3>
-<p class="text-slate-500 text-sm mb-4 line-clamp-2">经典设计，经济耐用。支持0.09MPa蒸汽及0.7MPa蒸汽发生器，适应性强。</p>
-<span class="text-sky-600 font-medium text-sm flex items-center group-hover:underline">
-                            查看详情 <i class="fa-solid fa-arrow-right ml-2"></i>
-</span>
-</div>
-</div>
-<!-- Product 4: Steam-Water Boiler -->
-<div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer group" onclick="openModal('modal-steam')">
-<div class="h-64 overflow-hidden relative">
-<img alt="汽水两用锅炉" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/106d459d78ad8dfe0c36087e5d7d3c60"/>
-</div>
-<div class="p-6">
-<h3 class="text-xl font-bold text-slate-800 mb-2">汽水两用锅炉</h3>
-<p class="text-slate-500 text-sm mb-4 line-clamp-2">一机多用，既可产蒸汽又可供热水。工作压力0.04MPa，安全高效。</p>
-<span class="text-sky-600 font-medium text-sm flex items-center group-hover:underline">
-                            查看详情 <i class="fa-solid fa-arrow-right ml-2"></i>
-</span>
-</div>
-</div>
-<!-- Product 5: Auto Oil/Gas Boiler -->
-<div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer group" onclick="openModal('modal-auto')">
-<div class="h-64 overflow-hidden relative">
-<img alt="全自动燃油燃气锅炉" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/1f0ea1095adaae2c729dd234998c3b14"/>
-<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition"></div>
-<div class="absolute bottom-4 left-4 bg-emerald-600 text-white px-3 py-1 text-sm rounded-full">推荐</div>
-</div>
-<div class="p-6">
-<h3 class="text-xl font-bold text-slate-800 mb-2">全自动燃油燃气锅炉</h3>
-<p class="text-slate-500 text-sm mb-4 line-clamp-2">WNS系列，卧式三回程结构。大燃烧室设计，超低氮排放，全自动运行。</p>
-<span class="text-sky-600 font-medium text-sm flex items-center group-hover:underline">
-                            查看详情 <i class="fa-solid fa-arrow-right ml-2"></i>
-</span>
-</div>
-</div>
-<!-- Product 6: Installation Case -->
-<div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer group" onclick="openModal('modal-case')">
-<div class="h-64 overflow-hidden relative">
-<img alt="锅炉安装案例" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/9abf0ecd1a5fce2c6be8aea742f3a7f0"/>
-</div>
-<div class="p-6">
-<h3 class="text-xl font-bold text-slate-800 mb-2">工程案例展示</h3>
-<p class="text-slate-500 text-sm mb-4 line-clamp-2">涵盖食品厂、养殖场、酒店、学校等各行业安装实景，一站式服务。</p>
-<span class="text-sky-600 font-medium text-sm flex items-center group-hover:underline">
-                            查看详情 <i class="fa-solid fa-arrow-right ml-2"></i>
-</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Tech & Standards Section (ECharts) -->
-<section class="py-20 bg-slate-900 text-white" id="tech">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-<!-- Text Content -->
-<div>
-<h2 class="text-3xl font-bold mb-6">符合国家标准 · 超越能效极限</h2>
-<p class="text-slate-300 mb-6 leading-relaxed">
-                        海津锅炉严格执行 <span class="text-sky-400 font-semibold">GB 24500-2020《工业锅炉能效限定值及能效等级》</span>。我们的产品设计始终以一级能效为目标，帮助客户大幅降低运营成本。
-                    </p>
-<ul class="space-y-4 mb-8">
-<li class="flex items-start">
-<i class="fa-solid fa-check-circle text-emerald-400 mt-1 mr-3"></i>
-<span class="text-slate-300">燃气锅炉热效率 ≥ 94% (一级能效)</span>
-</li>
-<li class="flex items-start">
-<i class="fa-solid fa-check-circle text-emerald-400 mt-1 mr-3"></i>
-<span class="text-slate-300">生物质锅炉热效率 ≥ 88% (一级能效)</span>
-</li>
-<li class="flex items-start">
-<i class="fa-solid fa-check-circle text-emerald-400 mt-1 mr-3"></i>
-<span class="text-slate-300">配备节能器，整体节能效率提升 15%-30%</span>
-</li>
-</ul>
-<div class="flex gap-4">
-<img alt="节能原理示意图" class="w-1/2 rounded-lg border border-slate-700 opacity-80 hover:opacity-100 transition" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/6947679f6995390adac1c557f81f1b15"/>
-<div class="w-1/2 flex flex-col justify-center">
-<h4 class="font-bold text-lg mb-2">专利技术</h4>
-<p class="text-sm text-slate-400">一种生物质节能蒸汽锅炉（实用新型专利），双锅筒纵置式，三回程结构。</p>
-</div>
-</div>
-</div>
-<!-- ECharts Container -->
-<div class="bg-slate-800 rounded-xl p-6 shadow-2xl border border-slate-700">
-<h3 class="text-xl font-semibold mb-4 text-center">海津锅炉 vs 国家标准能效对比 (%)</h3>
-<div class="w-full h-[400px]" id="efficiencyChart"></div>
-</div>
-</div>
-</div>
-</section>
-<!-- About Us Section -->
-<section class="py-20 bg-white" id="about">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center mb-16">
-<h2 class="text-3xl font-bold text-slate-800 mb-4">关于海津</h2>
-<div class="w-16 h-1 bg-sky-600 mx-auto"></div>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-<!-- History -->
-<div class="lg:col-span-2">
-<h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
-<i class="fa-solid fa-clock-rotate-left text-sky-600 mr-3"></i> 发展历程
-                    </h3>
-<div class="border-l-2 border-slate-200 ml-3 space-y-10 pb-4">
-<div class="relative pl-8 timeline-item">
-<span class="text-sm font-bold text-sky-600 bg-sky-50 px-2 py-1 rounded">1987年</span>
-<h4 class="text-lg font-bold text-slate-800 mt-2">创建起步</h4>
-<p class="text-slate-600 mt-1">前身创建，为宜昌、荆州地区唯一拥有E级锅炉制造许可资格的企业。</p>
-</div>
-<div class="relative pl-8 timeline-item">
-<span class="text-sm font-bold text-sky-600 bg-sky-50 px-2 py-1 rounded">2001年</span>
-<h4 class="text-lg font-bold text-slate-800 mt-2">正式注册</h4>
-<p class="text-slate-600 mt-1">正式注册成立“枝江市海津节能锅炉厂”，开启品牌化运营。</p>
-</div>
-<div class="relative pl-8 timeline-item">
-<span class="text-sm font-bold text-sky-600 bg-sky-50 px-2 py-1 rounded">2008年</span>
-<h4 class="text-lg font-bold text-slate-800 mt-2">资质升级</h4>
-<p class="text-slate-600 mt-1">获国家质量监督总局颁发C级锅炉制造许可证，研发全自动燃油燃气锅炉。</p>
-</div>
-<div class="relative pl-8 timeline-item">
-<span class="text-sm font-bold text-sky-600 bg-sky-50 px-2 py-1 rounded">2020年</span>
-<h4 class="text-lg font-bold text-slate-800 mt-2">多元化发展</h4>
-<p class="text-slate-600 mt-1">经营范围增加环保除尘设备，完成特种设备设计、制造等资格备案。</p>
-</div>
-</div>
-<!-- Team & Workshop -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-<div class="rounded-xl overflow-hidden shadow-md">
-<img alt="技术人员工作照" class="w-full h-48 object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/31715a20d1737ec2b6ce179282599887"/>
-<div class="p-4 bg-slate-50">
-<h4 class="font-bold text-slate-800">专业研发团队</h4>
-<p class="text-sm text-slate-600">创始人王雯憬（锅炉工程师）领衔，拥有多项科技成果奖。</p>
-</div>
-</div>
-<div class="rounded-xl overflow-hidden shadow-md">
-<img alt="锅炉生产车间内景" class="w-full h-48 object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/ef3bf663abb0a271368daf22f8a949ef"/>
-<div class="p-4 bg-slate-50">
-<h4 class="font-bold text-slate-800">现代化生产车间</h4>
-<p class="text-sm text-slate-600">位于枝江市董市镇平湖村，拥有完善的生产制造与检测设备。</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Honors & Certs -->
-<div>
-<h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
-<i class="fa-solid fa-medal text-yellow-500 mr-3"></i> 资质荣誉
-                    </h3>
-<div class="bg-slate-50 p-6 rounded-xl border border-slate-100 mb-6">
-<ul class="space-y-3">
-<li class="flex items-center text-slate-700">
-<i class="fa-solid fa-certificate text-sky-600 mr-3"></i> C级锅炉制造许可证
-                            </li>
-<li class="flex items-center text-slate-700">
-<i class="fa-solid fa-certificate text-sky-600 mr-3"></i> 特种设备设计/制造/安装/改造/维修资格
-                            </li>
-<li class="flex items-center text-slate-700">
-<i class="fa-solid fa-award text-sky-600 mr-3"></i> 连续多年“重合同守信用”企业
-                            </li>
-<li class="flex items-center text-slate-700">
-<i class="fa-solid fa-award text-sky-600 mr-3"></i> 锅炉产品科技成果三等奖
-                            </li>
-<li class="flex items-center text-slate-700">
-<i class="fa-solid fa-award text-sky-600 mr-3"></i> 小型锅炉自动化燃气技术科技推广三等奖
-                            </li>
-</ul>
-</div>
-<div class="bg-sky-600 text-white p-6 rounded-xl shadow-lg">
-<h4 class="font-bold text-lg mb-2">地理位置优势</h4>
-<p class="text-sm text-sky-100 leading-relaxed">
-                            位于三峡东大门枝江市，南濒长江，北靠宜黄高速，西毗三峡机场和焦枝铁路，水陆空交通便利，服务辐射大宜昌地区。
-                        </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Contact Section -->
-<section class="py-20 bg-slate-50" id="contact">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center mb-16">
-<h2 class="text-3xl font-bold text-slate-800 mb-4">联系我们</h2>
-<div class="w-16 h-1 bg-sky-600 mx-auto"></div>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-<!-- Contact Form -->
-<div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
-<h3 class="text-xl font-bold text-slate-800 mb-6">在线留言</h3>
-<form id="contactForm" onsubmit="handleFormSubmit(event)">
-<div class="mb-4">
-<label class="block text-slate-700 text-sm font-bold mb-2" for="name">您的姓名</label>
-<input class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white focus:outline-none transition" id="name" placeholder="请输入您的姓名" required="" type="text"/>
-</div>
-<div class="mb-4">
-<label class="block text-slate-700 text-sm font-bold mb-2" for="phone">联系电话</label>
-<input class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white focus:outline-none transition" id="phone" placeholder="请输入您的手机号" required="" type="tel"/>
-</div>
-<div class="mb-4">
-<label class="block text-slate-700 text-sm font-bold mb-2" for="message">需求描述</label>
-<textarea class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white focus:outline-none transition h-32" id="message" placeholder="请简述您的锅炉需求（吨位、燃料类型等）" required=""></textarea>
-</div>
-<button class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-lg transition shadow-md hover:shadow-lg" type="submit">
-                            提交咨询
-                        </button>
-</form>
-</div>
-<!-- Contact Info & Map -->
-<div>
-<div class="grid grid-cols-1 gap-6 mb-8">
-<div class="flex items-start p-4 bg-white rounded-xl shadow-sm border border-slate-100">
-<div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-600 flex-shrink-0">
-<i class="fa-solid fa-location-dot text-xl"></i>
-</div>
-<div class="ml-4">
-<h4 class="font-bold text-slate-800">公司地址</h4>
-<p class="text-slate-600 text-sm mt-1">湖北省枝江市董市镇平湖村（宜昌金奥机械有限公司内）</p>
-</div>
-</div>
-<div class="flex items-start p-4 bg-white rounded-xl shadow-sm border border-slate-100">
-<div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-600 flex-shrink-0">
-<i class="fa-solid fa-phone text-xl"></i>
-</div>
-<div class="ml-4">
-<h4 class="font-bold text-slate-800">联系电话</h4>
-<p class="text-slate-600 text-sm mt-1">金经理：13972580816</p>
-<p class="text-slate-600 text-sm">座机：0717-4288296</p>
-</div>
-</div>
-<div class="flex items-start p-4 bg-white rounded-xl shadow-sm border border-slate-100">
-<div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-600 flex-shrink-0">
-<i class="fa-solid fa-envelope text-xl"></i>
-</div>
-<div class="ml-4">
-<h4 class="font-bold text-slate-800">电子邮箱</h4>
-<p class="text-slate-600 text-sm mt-1">1697136366@qq.com</p>
-</div>
-</div>
-</div>
-<!-- Map Embed (Using generic Baidu map search for the address) -->
-<div class="rounded-xl overflow-hidden shadow-md border border-slate-200 h-64 bg-slate-200">
-<iframe allowfullscreen="" frameborder="0" height="100%" src="https://map.baidu.com/search/枝江市董市镇平湖村/@12959253,3535955,13z" style="border:0; min-height: 250px;" width="100%">
-</iframe>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="bg-slate-900 text-white py-12 border-t border-slate-800">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-<div>
-<h3 class="text-xl font-bold mb-4">海津节能锅炉厂</h3>
-<p class="text-slate-400 text-sm leading-relaxed">
-                        专注节能环保锅炉研发制造三十余年。C级锅炉制造资质，为您提供高品质的热能解决方案。
-                    </p>
-</div>
-<div>
-<h3 class="text-lg font-bold mb-4">快速链接</h3>
-<ul class="space-y-2 text-slate-400 text-sm">
-<li><a class="hover:text-sky-400 transition" href="#home">首页</a></li>
-<li><a class="hover:text-sky-400 transition" href="#products">产品中心</a></li>
-<li><a class="hover:text-sky-400 transition" href="#about">关于我们</a></li>
-<li><a class="hover:text-sky-400 transition" href="#contact">联系我们</a></li>
-</ul>
-</div>
-<div>
-<h3 class="text-lg font-bold mb-4">营业执照信息</h3>
-<p class="text-slate-400 text-sm">
-                        统一社会信用代码：<br/>914205837146371506
-                    </p>
-<p class="text-slate-400 text-sm mt-2">
-                        注册资本：135万元人民币
-                    </p>
-</div>
-</div>
-<div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
-<p>© 2026 枝江市海津节能锅炉厂 版权所有 | 鄂ICP备XXXXXXXX号</p>
-</div>
-</div>
-</footer>
-<!-- Product Modals -->
-<!-- Modal Backdrop -->
-<div class="fixed inset-0 bg-black/60 z-[60] hidden backdrop-blur-sm transition-opacity" id="modal-backdrop" onclick="closeAllModals()"></div>
-<!-- Gas Boiler Modal -->
-<div class="modal fixed inset-0 z-[70] flex items-center justify-center pointer-events-none p-4" id="modal-gas">
-<div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[90vh]">
-<div class="relative h-64">
-<img class="w-full h-full object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/29d35f987a7d017ad2278dec6a139c1f"/>
-<button class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition" onclick="closeAllModals()">
-<i class="fa-solid fa-times"></i>
-</button>
-</div>
-<div class="p-8 overflow-y-auto">
-<h3 class="text-2xl font-bold text-slate-800 mb-2">燃气锅炉系列</h3>
-<div class="flex items-center gap-2 mb-4">
-<span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-1 rounded">一级能效</span>
-<span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">全自动控制</span>
-</div>
-<p class="text-slate-600 mb-6">
-                    适用于食品消毒、蒸煮、煮酒、打豆腐、果品制作、洗衣、取暖、宾馆酒店热水供应等。采用清洁能源，符合国家环保排放标准。
-                </p>
-<h4 class="font-bold text-slate-800 mb-2">技术参数</h4>
-<ul class="list-disc list-inside text-slate-600 space-y-1 mb-6">
-<li>规格：40-1000公斤蒸汽锅炉，100-2500公斤热水锅炉</li>
-<li>热效率：≥94% (符合GB 24500-2020一级能效)</li>
-<li>控制方式：微电脑全自动控制</li>
-<li>安全装置：双重保险设计，超压自动保护</li>
-</ul>
-<a class="inline-block bg-sky-600 text-white px-6 py-2 rounded-lg hover:bg-sky-700 transition" href="#contact" onclick="closeAllModals()">立即询价</a>
-</div>
-</div>
-</div>
-<!-- Biomass Modal -->
-<div class="modal fixed inset-0 z-[70] flex items-center justify-center pointer-events-none p-4" id="modal-biomass">
-<div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[90vh]">
-<div class="relative h-64">
-<img class="w-full h-full object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/699f74b25efe1e16f885b31c28eba637"/>
-<button class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition" onclick="closeAllModals()">
-<i class="fa-solid fa-times"></i>
-</button>
-</div>
-<div class="p-8 overflow-y-auto">
-<h3 class="text-2xl font-bold text-slate-800 mb-2">生物质锅炉</h3>
-<div class="flex items-center gap-2 mb-4">
-<span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-1 rounded">低成本燃料</span>
-<span class="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded">专利技术</span>
-</div>
-<p class="text-slate-600 mb-6">
-                    燃烧生物质颗粒燃料，大幅降低运行成本。采用双锅筒纵置式结构，三回程烟气通道，燃烧充分。可配套微电脑自动控制系统。
-                </p>
-<h4 class="font-bold text-slate-800 mb-2">技术参数</h4>
-<ul class="list-disc list-inside text-slate-600 space-y-1 mb-6">
-<li>燃料：生物质颗粒（收到基水分Mar≤10%）</li>
-<li>专利技术：一种生物质节能蒸汽锅炉（实用新型）</li>
-<li>结构：设有挡墙与阻墙优化燃烧，配备二次风系统</li>
-<li>环保：配套除尘设备，达标排放</li>
-</ul>
-<a class="inline-block bg-sky-600 text-white px-6 py-2 rounded-lg hover:bg-sky-700 transition" href="#contact" onclick="closeAllModals()">立即询价</a>
-</div>
-</div>
-</div>
-<!-- Coal Modal -->
-<div class="modal fixed inset-0 z-[70] flex items-center justify-center pointer-events-none p-4" id="modal-coal">
-<div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[90vh]">
-<div class="relative h-64">
-<img class="w-full h-full object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/5e3bd9886b07aec218c0f26bc2e95e2d"/>
-<button class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition" onclick="closeAllModals()">
-<i class="fa-solid fa-times"></i>
-</button>
-</div>
-<div class="p-8 overflow-y-auto">
-<h3 class="text-2xl font-bold text-slate-800 mb-2">燃煤锅炉</h3>
-<p class="text-slate-600 mb-6">
-                    经济耐用的经典选择。支持燃煤、燃柴火。内部燃烧火焰稳定，热效率高。适用于多种工业及农业场景。
-                </p>
-<h4 class="font-bold text-slate-800 mb-2">技术参数</h4>
-<ul class="list-disc list-inside text-slate-600 space-y-1 mb-6">
-<li>型号：0.09MPa蒸汽锅炉、0.7MPa蒸汽发生器</li>
-<li>适用：粮食烘干、水泥养护、卫生消毒</li>
-<li>特点：结构简单，操作方便，燃料适应性广</li>
-</ul>
-<a class="inline-block bg-sky-600 text-white px-6 py-2 rounded-lg hover:bg-sky-700 transition" href="#contact" onclick="closeAllModals()">立即询价</a>
-</div>
-</div>
-</div>
-<!-- Steam-Water Modal -->
-<div class="modal fixed inset-0 z-[70] flex items-center justify-center pointer-events-none p-4" id="modal-steam">
-<div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[90vh]">
-<div class="relative h-64">
-<img class="w-full h-full object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/106d459d78ad8dfe0c36087e5d7d3c60"/>
-<button class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition" onclick="closeAllModals()">
-<i class="fa-solid fa-times"></i>
-</button>
-</div>
-<div class="p-8 overflow-y-auto">
-<h3 class="text-2xl font-bold text-slate-800 mb-2">汽水两用锅炉</h3>
-<p class="text-slate-600 mb-6">
-                    一机多用，既可产生蒸汽用于蒸煮消毒，又可提供热水用于取暖或生活用水。工作压力稳定，安全可靠。
-                </p>
-<h4 class="font-bold text-slate-800 mb-2">技术参数</h4>
-<ul class="list-disc list-inside text-slate-600 space-y-1 mb-6">
-<li>工作压力：0.04MPa</li>
-<li>功能：蒸汽与热水双路输出</li>
-<li>应用：食堂蒸饭、洗浴场所热水供应</li>
-</ul>
-<a class="inline-block bg-sky-600 text-white px-6 py-2 rounded-lg hover:bg-sky-700 transition" href="#contact" onclick="closeAllModals()">立即询价</a>
-</div>
-</div>
-</div>
-<!-- Auto Oil/Gas Modal -->
-<div class="modal fixed inset-0 z-[70] flex items-center justify-center pointer-events-none p-4" id="modal-auto">
-<div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[90vh]">
-<div class="relative h-64">
-<img class="w-full h-full object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/1f0ea1095adaae2c729dd234998c3b14"/>
-<button class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition" onclick="closeAllModals()">
-<i class="fa-solid fa-times"></i>
-</button>
-</div>
-<div class="p-8 overflow-y-auto">
-<h3 class="text-2xl font-bold text-slate-800 mb-2">全自动燃油燃气锅炉</h3>
-<div class="flex items-center gap-2 mb-4">
-<span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded">WNS系列</span>
-<span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">卧式三回程</span>
-</div>
-<p class="text-slate-600 mb-6">
-                    采用大燃烧室设计，降低锅炉体积，选用进口燃烧器。全自动运行，无需专人值守。超低氮排放，环保性能优越。
-                </p>
-<h4 class="font-bold text-slate-800 mb-2">技术参数</h4>
-<ul class="list-disc list-inside text-slate-600 space-y-1 mb-6">
-<li>结构：拱型管板与螺纹烟管组合，准弹性体结构</li>
-<li>控制：全自动燃油气锅炉，双重保险机制</li>
-<li>应用：学校、医院、大型酒店等高标准场所</li>
-</ul>
-<a class="inline-block bg-sky-600 text-white px-6 py-2 rounded-lg hover:bg-sky-700 transition" href="#contact" onclick="closeAllModals()">立即询价</a>
-</div>
-</div>
-</div>
-<!-- Case Modal -->
-<div class="modal fixed inset-0 z-[70] flex items-center justify-center pointer-events-none p-4" id="modal-case">
-<div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[90vh]">
-<div class="relative h-64">
-<img class="w-full h-full object-cover" src="https://agent.qianwen.com/mos/bced763e8be248a5b64a4779501c04b7/9abf0ecd1a5fce2c6be8aea742f3a7f0"/>
-<button class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition" onclick="closeAllModals()">
-<i class="fa-solid fa-times"></i>
-</button>
-</div>
-<div class="p-8 overflow-y-auto">
-<h3 class="text-2xl font-bold text-slate-800 mb-2">工程案例展示</h3>
-<p class="text-slate-600 mb-6">
-                    海津锅炉产品已广泛应用于食品加工、养殖业、宾馆酒店、学校、洗浴中心等多个行业。我们提供从选型、生产、安装到售后的一站式服务。
-                </p>
-<h4 class="font-bold text-slate-800 mb-2">服务承诺</h4>
-<ul class="list-disc list-inside text-slate-600 space-y-1 mb-6">
-<li>生产、销售、安装、售后服务一体化</li>
-<li>可根据客户参数要求定制炉型</li>
-<li>定期回访，终身维护</li>
-<li>“让客户花很少的钱，办很好的事”</li>
-</ul>
-<a class="inline-block bg-sky-600 text-white px-6 py-2 rounded-lg hover:bg-sky-700 transition" href="#contact" onclick="closeAllModals()">联系定制</a>
-</div>
-</div>
-</div>
-<!-- Toast Notification -->
-<div id="toast">提交成功！我们会尽快联系您。</div>
-<script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+<body>
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+    <!-- 导航 -->
+    <header>
+        <div class="container nav">
+            <div class="logo">海津<span>锅炉</span></div>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#core">10吨生物质</a>
+                <a href="#products">全系产品</a>
+                <a href="#cases">客户案例</a>
+                <a href="#contact">联系我们</a>
+            </div>
+        </div>
+    </header>
 
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
+    <!-- 首屏 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>专注工业热能 · 海津生物质锅炉</h1>
+            <p>10吨级高效生物质蒸汽锅炉 | 热效率≥86% | 环保达标 | 智能控制</p>
+            <a href="#contact" class="btn">获取技术方案</a>
+        </div>
+    </section>
 
-        // Navbar Scroll Effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-lg');
-            } else {
-                navbar.classList.remove('shadow-lg');
-            }
-        });
+    <!-- 核心产品：10吨生物质 -->
+    <section class="product-focus" id="core">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-img">
+                    <!-- 替换为你的真实图片链接 -->
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="10吨生物质锅炉">
+                </div>
+                <div class="product-info">
+                    <span class="tag">核心推荐</span>
+                    <h3>10吨生物质蒸汽锅炉 (SZL系列)</h3>
+                    <p>专为食品、化工、纺织行业设计，采用链条炉排燃烧，出力足，运行稳定。</p>
+                    <ul class="specs">
+                        <li><span>额定蒸发量</span> <span>10 t/h</span></li>
+                        <li><span>工作压力</span> <span>1.25 / 1.6 MPa</span></li>
+                        <li><span>热效率</span> <span>≥ 86%</span></li>
+                        <li><span>适用燃料</span> <span>生物质颗粒/压块</span></li>
+                        <li><span>排放标准</span> <span>符合最新环保要求</span></li>
+                    </ul>
+                    <a href="#contact" class="btn">咨询报价</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        // Modal Functions
-        const backdrop = document.getElementById('modal-backdrop');
-        
-        function openModal(modalId) {
-            const modal = document.getElementById(modalId);
-            backdrop.classList.remove('hidden');
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        }
+    <!-- 全系列产品 -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>全系列产品矩阵</h2>
+                <p>覆盖蒸汽、热水、导热油全场景需求</p>
+            </div>
+            <div class="products-grid">
+                <!-- 卡片1 -->
+                <div class="card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80" alt="6吨锅炉"></div>
+                    <div class="card-body">
+                        <h4>6吨生物质热水锅炉</h4>
+                        <p>供暖/洗浴专用，自动进料，清灰方便。</p>
+                        <span class="tag">热水系列</span>
+                    </div>
+                </div>
+                <!-- 卡片2 -->
+                <div class="card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="燃气锅炉"></div>
+                    <div class="card-body">
+                        <h4>4吨超低氮燃气锅炉</h4>
+                        <p>NOx < 30mg，一键启停，无需专人值守。</p>
+                        <span class="tag">燃气系列</span>
+                    </div>
+                </div>
+                <!-- 卡片3 -->
+                <div class="card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80" alt="导热油炉"></div>
+                    <div class="card-body">
+                        <h4>700KW 导热油炉</h4>
+                        <p>高温低压，精密控温，适合印染/化工。</p>
+                        <span class="tag">有机热载体</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        function closeAllModals() {
-            backdrop.classList.add('hidden');
-            document.querySelectorAll('.modal').forEach(modal => {
-                modal.classList.remove('active');
-            });
-            document.body.style.overflow = '';
-        }
+    <!-- 客户案例 (新增模块) -->
+    <section class="cases" id="cases">
+        <div class="container">
+            <div class="section-title">
+                <h2>合作客户案例</h2>
+                <p>真实项目，见证海津品质</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-meta">
+                        <span>山东 · 食品加工</span>
+                        <span>10吨生物质</span>
+                    </div>
+                    <h4>某大型肉制品加工厂</h4>
+                    <p>替代原有燃煤锅炉，年节约燃料成本约40万元，蒸汽压力稳定，满足高温杀菌工艺需求。</p>
+                </div>
+                <div class="case-card">
+                    <div class="case-meta">
+                        <span>江苏 · 纺织印染</span>
+                        <span>6吨导热油</span>
+                    </div>
+                    <h4>某纺织科技有限公司</h4>
+                    <p>解决高温控温难题，温控精度±1℃，设备运行6个月无故障，环保验收一次通过。</p>
+                </div>
+                <div class="case-card">
+                    <div class="case-meta">
+                        <span>湖北 · 集中供暖</span>
+                        <span>20吨热水</span>
+                    </div>
+                    <h4>某工业园区供暖项目</h4>
+                    <p>覆盖15万平米供暖面积，智能变频控制，冬季极寒天气下依然保持室温22℃以上。</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        // Form Handling
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            // In a real app, you would send data to a server here.
-            // Since we are frontend only, we simulate success.
-            
-            const toast = document.getElementById("toast");
-            toast.className = "show";
-            
-            // Reset form
-            document.getElementById("contactForm").reset();
+    <!-- 联系/底部 -->
+    <footer id="contact">
+        <div class="container">
+            <p style="font-size: 20px; color: #fff; margin-bottom: 10px;">立即获取海津锅炉技术方案</p>
+            <p style="margin-bottom: 20px;">📞 400-XXX-XXXX | 📍 湖北省宜昌市海津锅炉厂</p>
+            <a href="tel:4000000000" class="btn">一键拨打</a>
+            <p style="margin-top: 40px; font-size: 12px; opacity: 0.6;">© 2024 海津锅炉. All Rights Reserved. | 鄂ICP备XXXXXXXX号</p>
+        </div>
+    </footer>
 
-            // Hide toast after 3 seconds
-            setTimeout(function(){ 
-                toast.className = toast.className.replace("show", ""); 
-            }, 3000);
-        }
-
-        // ECharts Initialization
-        document.addEventListener('DOMContentLoaded', function() {
-            const chartDom = document.getElementById('efficiencyChart');
-            const myChart = echarts.init(chartDom);
-            
-            const option = {
-                tooltip: {
-                    trigger: 'axis',
-                    axisPointer: {
-                        type: 'shadow'
-                    }
-                },
-                legend: {
-                    data: ['海津锅炉 (实测)', '国家一级标准', '国家三级限定值'],
-                    textStyle: { color: '#cbd5e1' }
-                },
-                grid: {
-                    left: '3%',
-                    right: '4%',
-                    bottom: '3%',
-                    containLabel: true
-                },
-                xAxis: {
-                    type: 'category',
-                    data: ['燃气锅炉', '生物质锅炉'],
-                    axisLabel: { color: '#94a3b8' },
-                    axisLine: { lineStyle: { color: '#475569' } }
-                },
-                yAxis: {
-                    type: 'value',
-                    name: '热效率 (%)',
-                    min: 80,
-                    max: 100,
-                    axisLabel: { color: '#94a3b8' },
-                    splitLine: { lineStyle: { color: '#334155', type: 'dashed' } }
-                },
-                series: [
-                    {
-                        name: '海津锅炉 (实测)',
-                        type: 'bar',
-                        data: [94.5, 88.5],
-                        itemStyle: {
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                                { offset: 0, color: '#38bdf8' },
-                                { offset: 1, color: '#0284c7' }
-                            ]),
-                            borderRadius: [4, 4, 0, 0]
-                        },
-                        barWidth: '20%'
-                    },
-                    {
-                        name: '国家一级标准',
-                        type: 'bar',
-                        data: [94, 88],
-                        itemStyle: {
-                            color: '#10b981',
-                            opacity: 0.8
-                        },
-                        barWidth: '20%'
-                    },
-                    {
-                        name: '国家三级限定值',
-                        type: 'bar',
-                        data: [88, 82],
-                        itemStyle: {
-                            color: '#64748b',
-                            opacity: 0.5
-                        },
-                        barWidth: '20%'
-                    }
-                ]
-            };
-
-            myChart.setOption(option);
-
-            // Responsive Chart
-            window.addEventListener('resize', function() {
-                myChart.resize();
+    <!-- 平滑滚动脚本 -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             });
         });
     </script>
