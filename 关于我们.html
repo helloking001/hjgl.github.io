@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src * 'unsafe-inline'; script-src * 'unsafe-inline'; img-src * data: blob:; font-src * data:; media-src * data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 海津节能锅炉厂</title>
+    <meta name="description" content="海津节能锅炉厂成立于2005年，专注于研发制造各类工业节能锅炉及配套系统，拥有A级锅炉制造许可证、ASME认证等多项资质，致力于成为国内领先的节能锅炉系统解决方案服务商。">
+    <meta name="keywords" content="海津节能锅炉厂,节能锅炉,低氮燃烧,工业蒸汽系统,锅炉制造,A级资质,ASME认证">
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/js/all.min.js"></script>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/3.4.17.js"></script>
+    <style>
+        /* 自定义时间轴样式 - 使用BEM命名法避免冲突 */
+        .about-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .about-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #3b82f6, #10b981);
+            border-radius: 2px;
+        }
+        
+        .about-timeline__item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        
+        .about-timeline__item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .about-timeline__item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.5rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #3b82f6;
+            z-index: 1;
+        }
+        
+        .about-timeline__year {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .about-timeline__content {
+            background-color: white;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid #10b981;
+        }
+        
+        /* 证书卡片悬停效果 */
+        .certificate-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #3b82f6;
+        }
+        
+        /* 自定义部分背景色 */
+        .section-bg-light {
+            background-color: #f8fafc;
+        }
+        
+        .section-bg-lighter {
+            background-color: #f1f5f9;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .about-timeline {
+                padding-left: 1.5rem;
+            }
+            
+            .about-timeline__item::before {
+                left: -1.875rem;
+            }
+        }
+    </style>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'kt40h0wl-koyh4af8',rel: '', uid: 'ca2a96e4-6bcc-45d0-b634-24a222501dea' ,  spa: true, plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- 导航栏 -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-fire text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">海津节能锅炉厂</h1>
+                        <p class="text-sm text-gray-600">绿色能源驱动者 · 高效节能锅炉专家</p>
+                    </div>
+                </div>
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-8">
+                        <li><a href="#" class="text-gray-700 hover:text-blue-600 font-medium">首页</a></li>
+                        <li><a href="#" class="text-gray-700 hover:text-blue-600 font-medium">产品中心</a></li>
+                        <li><a href="#" class="text-blue-600 font-medium border-b-2 border-blue-600 pb-1">关于我们</a></li>
+                        <li><a href="#" class="text-gray-700 hover:text-blue-600 font-medium">新闻资讯</a></li>
+                        <li><a href="#" class="text-gray-700 hover:text-blue-600 font-medium">联系我们</a></li>
+                    </ul>
+                </nav>
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面标题 -->
+    <div class="bg-gradient-to-r from-blue-900 to-blue-700 py-12">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">关于我们</h1>
+            <p class="text-xl text-blue-100 max-w-3xl">自2005年成立以来，我们始终专注于节能锅炉技术的研发与制造，致力于为工业领域提供高效、环保的能源解决方案。</p>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- 企业简介 -->
+        <section class="section-bg-light rounded-2xl p-8 mb-12 shadow-lg">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-building text-blue-600 text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">企业简介</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <p class="text-lg text-gray-700 mb-6">
+                        <span class="font-bold text-blue-700">海津节能锅炉厂</span>始建于2005年，总部位于中国江苏省苏州市工业园区，是一家专注于研发制造各类工业节能锅炉及配套系统的国家级高新技术企业。
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6">
+                        公司注册资本5000万元，拥有占地80亩的现代化生产基地，配备钣金、焊接、装配、检测四大专业车间，年产能达各类锅炉800台套。
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6">
+                        我们始终坚持以技术创新驱动发展，研发团队占员工总数30%以上，年研发投入占营收5%以上，已获得实用新型专利28项、发明专利5项、软件著作权12项。
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-bullseye text-green-600 mr-3"></i> 我们的使命与愿景
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <h4 class="font-bold text-blue-800 mb-2">企业使命</h4>
+                            <p class="text-gray-700">推动清洁能源应用，助力工业绿色发展</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <h4 class="font-bold text-green-800 mb-2">核心价值观</h4>
+                            <p class="text-gray-700">专业、品质、创新、共赢</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <h4 class="font-bold text-purple-800 mb-2">发展愿景</h4>
+                            <p class="text-gray-700">成为国内领先的节能锅炉系统解决方案服务商</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 发展历程 -->
+        <section class="section-bg-lighter rounded-2xl p-8 mb-12 shadow-lg">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-history text-green-600 text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">发展历程</h2>
+            </div>
+            
+            <div class="about-timeline">
+                <div class="about-timeline__item">
+                    <div class="about-timeline__year">2005年</div>
+                    <div class="about-timeline__content">
+                        <p class="text-gray-700">海津节能锅炉厂正式成立并投产，首台WNS系列锅炉成功下线，开启节能锅炉制造之路。</p>
+                    </div>
+                </div>
+                
+                <div class="about-timeline__item">
+                    <div class="about-timeline__year">2010年</div>
+                    <div class="about-timeline__content">
+                        <p class="text-gray-700">获得国家质检总局颁发的B级锅炉制造许可证，产品线扩展至生物质锅炉领域。</p>
+                    </div>
+                </div>
+                
+                <div class="about-timeline__item">
+                    <div class="about-timeline__year">2015年</div>
+                    <div class="about-timeline__content">
+                        <p class="text-gray-700">升级为A级锅炉制造资质，成为行业内少数拥有最高制造许可的企业之一。</p>
+                    </div>
+                </div>
+                
+                <div class="about-timeline__item">
+                    <div class="about-timeline__year">2018年</div>
+                    <div class="about-timeline__content">
+                        <p class="text-gray-700">通过ISO9001质量管理体系、ISO14001环境管理体系、ISO45001职业健康安全管理体系认证。</p>
+                    </div>
+                </div>
+                
+                <div class="about-timeline__item">
+                    <div class="about-timeline__year">2022年</div>
+                    <div class="about-timeline__content">
+                        <p class="text-gray-700">获评"国家高新技术企业"，并与西安交通大学建立产学研合作，共同开发低氮燃烧技术。</p>
+                    </div>
+                </div>
+                
+                <div class="about-timeline__item">
+                    <div class="about-timeline__year">2025年</div>
+                    <div class="about-timeline__content">
+                        <p class="text-gray-700">建成智能化生产线，引入工业物联网技术，实现锅炉远程监控与智能运维服务。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资质证书展示区 -->
+        <section class="bg-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-award text-amber-600 text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">资质证书与荣誉</h2>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-10 max-w-4xl">
+                海津节能锅炉厂拥有行业领先的资质认证与荣誉，这些资质不仅是对我们技术实力与产品质量的认可，更是我们对客户承诺的坚实保障。
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 证书卡片 1 -->
+                <div class="certificate-card bg-white rounded-xl overflow-hidden shadow-md">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-certificate text-blue-600 text-3xl"></i>
+                            </div>
+                            <p class="text-gray-600 font-medium">A级锅炉制造许可证</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">A级锅炉制造许可证</h3>
+                        <p class="text-gray-700 mb-4">国家市场监督管理总局颁发的最高级别锅炉制造资质，许可制造各种压力等级的蒸汽和热水锅炉。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>颁发时间：2015年</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 证书卡片 2 -->
+                <div class="certificate-card bg-white rounded-xl overflow-hidden shadow-md">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-globe-americas text-red-600 text-3xl"></i>
+                            </div>
+                            <p class="text-gray-600 font-medium">ASME认证</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">ASME "S"、"U"钢印认证</h3>
+                        <p class="text-gray-700 mb-4">美国机械工程师协会颁发的国际权威认证，标志着产品符合国际最高标准，具备出口全球的资格。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>认证时间：2017年</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 证书卡片 3 -->
+                <div class="certificate-card bg-white rounded-xl overflow-hidden shadow-md">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-star text-green-600 text-3xl"></i>
+                            </div>
+                            <p class="text-gray-600 font-medium">高新技术企业</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">国家高新技术企业</h3>
+                        <p class="text-gray-700 mb-4">由国家科技部认定，标志着企业在核心自主知识产权、科技成果转化能力、研发组织管理水平等方面达到行业领先水平。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>认定时间：2022年</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 证书卡片 4 -->
+                <div class="certificate-card bg-white rounded-xl overflow-hidden shadow-md">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-file-contract text-yellow-600 text-3xl"></i>
+                            </div>
+                            <p class="text-gray-600 font-medium">ISO9001质量管理体系认证</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">ISO9001质量管理体系认证</h3>
+                        <p class="text-gray-700 mb-4">国际标准化组织颁发的质量管理体系认证，确保企业从设计、生产到服务的全过程质量可控。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>认证时间：2018年</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 证书卡片 5 -->
+                <div class="certificate-card bg-white rounded-xl overflow-hidden shadow-md">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-leaf text-green-600 text-3xl"></i>
+                            </div>
+                            <p class="text-gray-600 font-medium">省级绿色工厂</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">省级绿色工厂</h3>
+                        <p class="text-gray-700 mb-4">由省级工业和信息化部门评定，表彰企业在用地集约化、原料无害化、生产洁净化、废物资源化、能源低碳化方面的卓越表现。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>评定时间：2023年</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 证书卡片 6 -->
+                <div class="certificate-card bg-white rounded-xl overflow-hidden shadow-md">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-crown text-indigo-600 text-3xl"></i>
+                            </div>
+                            <p class="text-gray-600 font-medium">专精特新"小巨人"企业</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">专精特新"小巨人"企业</h3>
+                        <p class="text-gray-700 mb-4">由国家工业和信息化部认定，表彰在特定细分市场具有创新能力强、市场占有率高、掌握关键核心技术的排头兵企业。</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>认定时间：2024年</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 技术实力与生产能力 -->
+        <section class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 shadow-lg">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-flask text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">技术实力</h3>
+                </div>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">研发团队占比超过30%，核心成员拥有10年以上行业经验</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">与西安交通大学、清华大学建立长期产学研合作</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">掌握全预混低氮燃烧、冷凝回收、智能控制等核心技术</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">拥有28项实用新型专利、5项发明专利、12项软件著作权</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-industry text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">生产能力</h3>
+                </div>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">占地80亩现代化生产基地，四大专业车间</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">年产能达各类锅炉800台套</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">配备数控切割机、自动焊机、X光探伤仪等先进设备</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span class="text-gray-700">2025年建成智能化生产线，实现数字化制造</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-fire text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">海津节能锅炉厂</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">绿色能源驱动者 · 高效节能锅炉专家</p>
+                    <p class="text-gray-400">致力于为工业领域提供高效、环保、可靠的锅炉系统解决方案。</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">联系我们</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+                            <span>江苏省苏州市工业园区XX路123号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-3 text-blue-400"></i>
+                            <span>销售热线：0512-XXXXXXX</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-blue-400"></i>
+                            <span>邮箱：sales@hjboiler.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">快速导航</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">首页</a></li>
+                        <li><a href="#" class="hover:text-white transition">产品中心</a></li>
+                        <li><a href="#" class="hover:text-white transition">关于我们</a></li>
+                        <li><a href="#" class="hover:text-white transition">新闻资讯</a></li>
+                        <li><a href="#" class="hover:text-white transition">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-8 text-center text-gray-500 text-sm">
+                <p class="mb-4">© 2005-2026 海津节能锅炉厂 版权所有 苏ICP备XXXXXX号</p>
+                <p class="italic">本内容由AI生成，可能存在错误或不准确之处。请在使用前自行核实信息的准确性。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 简单的移动端菜单切换
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.querySelector('button.md\\:hidden');
+            const nav = document.querySelector('nav');
+            
+            if (menuButton) {
+                menuButton.addEventListener('click', function() {
+                    if (nav.classList.contains('hidden')) {
+                        nav.classList.remove('hidden');
+                        nav.classList.add('block', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-white', 'shadow-lg', 'p-4');
+                    } else {
+                        nav.classList.add('hidden');
+                        nav.classList.remove('block', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-white', 'shadow-lg', 'p-4');
+                    }
+                });
+            }
+            
+            // 点击页面其他区域关闭移动菜单
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('header') && !nav.classList.contains('hidden') && window.innerWidth < 768) {
+                    nav.classList.add('hidden');
+                    nav.classList.remove('block', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-white', 'shadow-lg', 'p-4');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
